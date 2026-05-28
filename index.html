@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Mundo de las Emociones</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --joy: #FFD93D;
+    --sadness: #5B8DEF;
+    --anger: #FF4757;
+    --fear: #7B2FBE;
+    --surprise: #FF6B9D;
+    --disgust: #2ECC71;
+    --dark: #0F0E17;
+    --light: #FFFBF0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--dark);
+    color: var(--light);
+    overflow-x: hidden;
+  }
+
+  /* ——— HERO ——— */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 2rem;
+    background: radial-gradient(ellipse at 20% 50%, #1a0533 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, #1a1500 0%, transparent 50%),
+                var(--dark);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 15% 80%, rgba(255,217,61,0.08) 0%, transparent 40%),
+      radial-gradient(circle at 85% 15%, rgba(255,71,87,0.08) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(91,141,239,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .floating-orbs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.15;
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+
+  .orb-1 { width: 300px; height: 300px; background: var(--joy); top: 10%; left: 5%; animation-delay: 0s; }
+  .orb-2 { width: 200px; height: 200px; background: var(--anger); top: 60%; right: 10%; animation-delay: -3s; }
+  .orb-3 { width: 250px; height: 250px; background: var(--fear); bottom: 10%; left: 30%; animation-delay: -6s; }
+  .orb-4 { width: 180px; height: 180px; background: var(--sadness); top: 30%; right: 25%; animation-delay: -9s; }
+
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(30px, -40px) scale(1.1); }
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--joy);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    font-weight: 900;
+    line-height: 0.95;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+
+  .hero-title .line-colored {
+    display: block;
+    background: linear-gradient(135deg, var(--joy), var(--surprise));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    max-width: 500px;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: rgba(255,251,240,0.65);
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+
+  .btn {
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary {
+    background: var(--joy);
+    color: var(--dark);
+    border: none;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--light);
+    border: 1px solid rgba(255,251,240,0.3);
+  }
+
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ——— SCROLL TICKER ——— */
+  .ticker {
+    background: var(--joy);
+    color: var(--dark);
+    padding: 0.75rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 20s linear infinite;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ——— SECTION COMMONS ——— */
+  section { padding: 6rem 2rem; }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,251,240,0.4);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ——— QUÉ SON ——— */
+  .what-section {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  @media (max-width: 680px) { .what-section { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+  .what-text p {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: rgba(255,251,240,0.75);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+
+  .quote-card {
+    background: rgba(255,251,240,0.04);
+    border: 1px solid rgba(255,251,240,0.1);
+    border-left: 3px solid var(--joy);
+    border-radius: 16px;
+    padding: 2rem;
+  }
+
+  .quote-card blockquote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--light);
+    margin-bottom: 1rem;
+  }
+
+  .quote-card cite {
+    font-size: 0.8rem;
+    color: var(--joy);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ——— EMOTION CARDS ——— */
+  .emotions-section { max-width: 1100px; margin: 0 auto; }
+
+  .emotions-header { text-align: center; margin-bottom: 4rem; }
+
+  .emotions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .emotion-card {
+    border-radius: 24px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: rgba(255,251,240,0.04);
+    border: 1px solid rgba(255,251,240,0.08);
+  }
+
+  .emotion-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s;
+    border-radius: 24px;
+  }
+
+  .emotion-card:hover { transform: translateY(-6px); }
+  .emotion-card:hover::before { opacity: 1; }
+  .emotion-card:hover .emotion-icon { transform: scale(1.15) rotate(-5deg); }
+
+  .ec-joy::before { background: radial-gradient(circle at top left, rgba(255,217,61,0.15), transparent 70%); }
+  .ec-sadness::before { background: radial-gradient(circle at top left, rgba(91,141,239,0.15), transparent 70%); }
+  .ec-anger::before { background: radial-gradient(circle at top left, rgba(255,71,87,0.15), transparent 70%); }
+  .ec-fear::before { background: radial-gradient(circle at top left, rgba(123,47,190,0.15), transparent 70%); }
+  .ec-surprise::before { background: radial-gradient(circle at top left, rgba(255,107,157,0.15), transparent 70%); }
+  .ec-disgust::before { background: radial-gradient(circle at top left, rgba(46,204,113,0.15), transparent 70%); }
+
+  .emotion-icon {
+    font-size: 3rem;
+    margin-bottom: 1.25rem;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .emotion-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .ec-joy .emotion-name { color: var(--joy); }
+  .ec-sadness .emotion-name { color: var(--sadness); }
+  .ec-anger .emotion-name { color: var(--anger); }
+  .ec-fear .emotion-name { color: var(--fear); }
+  .ec-surprise .emotion-name { color: var(--surprise); }
+  .ec-disgust .emotion-name { color: var(--disgust); }
+
+  .emotion-desc {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: rgba(255,251,240,0.65);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .emotion-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    background: rgba(255,251,240,0.08);
+    color: rgba(255,251,240,0.6);
+  }
+
+  /* ——— FUNCIONES ——— */
+  .functions-section {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .functions-intro {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: rgba(255,251,240,0.65);
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto 4rem;
+  }
+
+  .functions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    text-align: left;
+  }
+
+  .function-item {
+    background: rgba(255,251,240,0.04);
+    border: 1px solid rgba(255,251,240,0.08);
+    border-radius: 16px;
+    padding: 1.75rem;
+    transition: border-color 0.3s;
+  }
+
+  .function-item:hover { border-color: rgba(255,217,61,0.4); }
+
+  .function-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: rgba(255,217,61,0.2);
+    line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+
+  .function-title {
+    font-weight: 500;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: var(--light);
+  }
+
+  .function-text {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: rgba(255,251,240,0.55);
+    line-height: 1.65;
+  }
+
+  /* ——— TIPS ——— */
+  .tips-section {
+    background: rgba(255,251,240,0.03);
+    border-top: 1px solid rgba(255,251,240,0.07);
+    border-bottom: 1px solid rgba(255,251,240,0.07);
+  }
+
+  .tips-inner { max-width: 1000px; margin: 0 auto; }
+
+  .tips-header { text-align: center; margin-bottom: 3.5rem; }
+
+  .tips-list { display: flex; flex-direction: column; gap: 1.25rem; }
+
+  .tip-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    background: rgba(255,251,240,0.04);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    border: 1px solid rgba(255,251,240,0.07);
+    transition: border-color 0.3s;
+  }
+
+  .tip-row:hover { border-color: rgba(255,217,61,0.3); }
+
+  .tip-bullet {
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--joy);
+    margin-top: 7px;
+  }
+
+  .tip-content h4 {
+    font-weight: 500;
+    font-size: 1rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .tip-content p {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(255,251,240,0.6);
+    line-height: 1.65;
+  }
+
+  /* ——— FOOTER ——— */
+  footer {
+    text-align: center;
+    padding: 4rem 2rem 3rem;
+    border-top: 1px solid rgba(255,251,240,0.08);
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    font-weight: 900;
+    margin-bottom: 0.75rem;
+    background: linear-gradient(135deg, var(--joy), var(--surprise));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  footer p {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: rgba(255,251,240,0.35);
+    line-height: 1.6;
+  }
+
+  /* ——— NAV ——— */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(20px);
+    background: rgba(15,14,23,0.7);
+    border-bottom: 1px solid rgba(255,251,240,0.06);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, var(--joy), var(--surprise));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    color: rgba(255,251,240,0.55);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--light); }
+
+  @media (max-width: 560px) { .nav-links { display: none; } }
+
+  /* ——— DIVIDER ——— */
+  .divider {
+    max-width: 1100px;
+    margin: 0 auto;
+    border: none;
+    border-top: 1px solid rgba(255,251,240,0.08);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">✦ Emociones</div>
+  <ul class="nav-links">
+    <li><a href="#que-son">¿Qué son?</a></li>
+    <li><a href="#tipos">Tipos</a></li>
+    <li><a href="#funciones">Funciones</a></li>
+    <li><a href="#tips">Consejos</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="floating-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+  <p class="hero-eyebrow">✦ Psicología emocional</p>
+  <h1 class="hero-title">
+    El mundo<br>
+    <span class="line-colored">de las emociones</span>
+  </h1>
+  <p class="hero-subtitle">
+    Explora el fascinante universo interior que guía nuestras decisiones, 
+    conecta nuestras relaciones y define quiénes somos.
+  </p>
+  <div class="hero-cta">
+    <a href="#que-son" class="btn btn-primary">Comenzar a explorar</a>
+    <a href="#tipos" class="btn btn-secondary">Ver las emociones</a>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    ✦ Alegría &nbsp;&nbsp;&nbsp; ✦ Tristeza &nbsp;&nbsp;&nbsp; ✦ Enojo &nbsp;&nbsp;&nbsp; ✦ Miedo &nbsp;&nbsp;&nbsp; ✦ Sorpresa &nbsp;&nbsp;&nbsp; ✦ Asco &nbsp;&nbsp;&nbsp; ✦ Esperanza &nbsp;&nbsp;&nbsp; ✦ Amor &nbsp;&nbsp;&nbsp; ✦ Vergüenza &nbsp;&nbsp;&nbsp; ✦ Orgullo &nbsp;&nbsp;&nbsp; ✦ Nostalgia &nbsp;&nbsp;&nbsp; ✦ Empatía &nbsp;&nbsp;&nbsp; ✦ Alegría &nbsp;&nbsp;&nbsp; ✦ Tristeza &nbsp;&nbsp;&nbsp; ✦ Enojo &nbsp;&nbsp;&nbsp; ✦ Miedo &nbsp;&nbsp;&nbsp; ✦ Sorpresa &nbsp;&nbsp;&nbsp; ✦ Asco &nbsp;&nbsp;&nbsp; ✦ Esperanza &nbsp;&nbsp;&nbsp; ✦ Amor &nbsp;&nbsp;&nbsp; ✦ Vergüenza &nbsp;&nbsp;&nbsp; ✦ Orgullo &nbsp;&nbsp;&nbsp; ✦ Nostalgia &nbsp;&nbsp;&nbsp; ✦ Empatía &nbsp;&nbsp;&nbsp;
+  </div>
+</div>
+
+<!-- QUÉ SON -->
+<section id="que-son">
+  <div class="what-section">
+    <div class="what-text">
+      <p class="section-label">01 — Fundamentos</p>
+      <h2 class="section-title">¿Qué son las emociones?</h2>
+      <p>Las emociones son respuestas psicofisiológicas complejas que nuestro organismo genera ante situaciones, pensamientos o recuerdos. Son el lenguaje más antiguo del ser humano.</p>
+      <p>Involucran tres componentes inseparables: una <strong>reacción corporal</strong> (latidos, respiración, tensión muscular), un <strong>estado mental subjetivo</strong> (lo que sentimos "por dentro") y una <strong>expresión conductual</strong> (lo que mostramos al mundo).</p>
+      <p>No son debilidades ni errores: son la brújula que nos orienta en la vida.</p>
+    </div>
+    <div class="quote-card">
+      <blockquote>
+        "Las emociones no son opuestas a la razón; son la base sobre la que la razón se construye."
+      </blockquote>
+      <cite>— António Damásio, neurocientífico</cite>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EMOCIONES -->
+<section id="tipos">
+  <div class="emotions-section">
+    <div class="emotions-header">
+      <p class="section-label">02 — Las 6 emociones básicas</p>
+      <h2 class="section-title">Las grandes protagonistas</h2>
+    </div>
+    <div class="emotions-grid">
+
+      <div class="emotion-card ec-joy">
+        <span class="emotion-icon">😊</span>
+        <h3 class="emotion-name">Alegría</h3>
+        <p class="emotion-desc">Un estado de bienestar y satisfacción que surge cuando nuestras expectativas se cumplen o cuando experimentamos algo placentero. Nos impulsa a socializar y crear vínculos.</p>
+        <div class="emotion-tags">
+          <span class="tag">Entusiasmo</span>
+          <span class="tag">Gratitud</span>
+          <span class="tag">Euforia</span>
+          <span class="tag">Amor</span>
+        </div>
+      </div>
+
+      <div class="emotion-card ec-sadness">
+        <span class="emotion-icon">😢</span>
+        <h3 class="emotion-name">Tristeza</h3>
+        <p class="emotion-desc">Aparece ante pérdidas, decepciones o situaciones dolorosas. Lejos de ser negativa, la tristeza nos permite procesar el duelo y buscar apoyo en otros.</p>
+        <div class="emotion-tags">
+          <span class="tag">Melancolía</span>
+          <span class="tag">Nostalgia</span>
+          <span class="tag">Duelo</span>
+          <span class="tag">Soledad</span>
+        </div>
+      </div>
+
+      <div class="emotion-card ec-anger">
+        <span class="emotion-icon">😠</span>
+        <h3 class="emotion-name">Enojo</h3>
+        <p class="emotion-desc">Una respuesta a injusticias, frustraciones o amenazas. Bien gestionado, el enojo es una poderosa fuente de energía para establecer límites y defender nuestros valores.</p>
+        <div class="emotion-tags">
+          <span class="tag">Frustración</span>
+          <span class="tag">Irritación</span>
+          <span class="tag">Indignación</span>
+          <span class="tag">Rabia</span>
+        </div>
+      </div>
+
+      <div class="emotion-card ec-fear">
+        <span class="emotion-icon">😨</span>
+        <h3 class="emotion-name">Miedo</h3>
+        <p class="emotion-desc">Nuestra alarma de supervivencia. El miedo nos prepara para enfrentar o escapar de peligros reales o imaginados, activando el cuerpo para actuar con rapidez.</p>
+        <div class="emotion-tags">
+          <span class="tag">Ansiedad</span>
+          <span class="tag">Terror</span>
+          <span class="tag">Preocupación</span>
+          <span class="tag">Fobia</span>
+        </div>
+      </div>
+
+      <div class="emotion-card ec-surprise">
+        <span class="emotion-icon">😲</span>
+        <h3 class="emotion-name">Sorpresa</h3>
+        <p class="emotion-desc">Una reacción breve ante algo inesperado. La sorpresa enfoca toda nuestra atención en el nuevo estímulo y nos prepara para procesar información nueva con rapidez.</p>
+        <div class="emotion-tags">
+          <span class="tag">Asombro</span>
+          <span class="tag">Admiración</span>
+          <span class="tag">Desconcierto</span>
+          <span class="tag">Maravilla</span>
+        </div>
+      </div>
+
+      <div class="emotion-card ec-disgust">
+        <span class="emotion-icon">🤢</span>
+        <h3 class="emotion-name">Asco</h3>
+        <p class="emotion-desc">Una emoción protectora que nos aleja de cosas potencialmente dañinas. También opera a nivel moral, alejándonos de conductas que consideramos contrarias a nuestros valores.</p>
+        <div class="emotion-tags">
+          <span class="tag">Repulsión</span>
+          <span class="tag">Aversión</span>
+          <span class="tag">Rechazo</span>
+          <span class="tag">Repugnancia</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FUNCIONES -->
+<section id="funciones">
+  <div class="functions-section">
+    <p class="section-label">03 — Para qué sirven</p>
+    <h2 class="section-title">Las funciones de las emociones</h2>
+    <p class="functions-intro">
+      Las emociones no son casuales. Cada una cumple un rol vital en nuestra supervivencia, 
+      nuestras relaciones y nuestra toma de decisiones.
+    </p>
+    <div class="functions-grid">
+      <div class="function-item">
+        <div class="function-number">01</div>
+        <h4 class="function-title">Supervivencia</h4>
+        <p class="function-text">El miedo nos alerta de peligros. El asco nos protege de alimentos o situaciones dañinas. Son nuestro sistema de alarma evolutivo.</p>
+      </div>
+      <div class="function-item">
+        <div class="function-number">02</div>
+        <h4 class="function-title">Comunicación</h4>
+        <p class="function-text">Expresamos emociones a través del lenguaje corporal, la voz y el rostro, permitiendo la comunicación incluso antes de hablar.</p>
+      </div>
+      <div class="function-item">
+        <div class="function-number">03</div>
+        <h4 class="function-title">Toma de decisiones</h4>
+        <p class="function-text">Sin emociones, tomar decisiones se vuelve casi imposible. Actúan como señales que orientan nuestras elecciones cotidianas.</p>
+      </div>
+      <div class="function-item">
+        <div class="function-number">04</div>
+        <h4 class="function-title">Vínculos sociales</h4>
+        <p class="function-text">La empatía emocional nos conecta con los demás, fortalece la cooperación y es el pegamento invisible de nuestras relaciones.</p>
+      </div>
+      <div class="function-item">
+        <div class="function-number">05</div>
+        <h4 class="function-title">Motivación</h4>
+        <p class="function-text">Las emociones nos mueven a actuar. La alegría nos impulsa a repetir experiencias; el enojo, a cambiar situaciones injustas.</p>
+      </div>
+      <div class="function-item">
+        <div class="function-number">06</div>
+        <h4 class="function-title">Aprendizaje</h4>
+        <p class="function-text">Las experiencias emocionales se recuerdan mejor. El miedo nos enseña a evitar peligros; la alegría refuerza comportamientos positivos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips" class="tips-section">
+  <div class="tips-inner">
+    <div class="tips-header">
+      <p class="section-label">04 — Inteligencia emocional</p>
+      <h2 class="section-title">Cómo gestionar tus emociones</h2>
+    </div>
+    <div class="tips-list">
+      <div class="tip-row">
+        <div class="tip-bullet"></div>
+        <div class="tip-content">
+          <h4>Nómbralas para dominarlas</h4>
+          <p>Poner palabras a lo que sientes ("estoy frustrado", "me siento solo") reduce la intensidad emocional y activa el pensamiento racional. Los investigadores lo llaman "etiquetado afectivo".</p>
+        </div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-bullet"></div>
+        <div class="tip-content">
+          <h4>No juzgues lo que sientes</h4>
+          <p>Las emociones no son buenas ni malas; simplemente son información. Aceptarlas sin juicio es el primer paso para gestionarlas de forma saludable.</p>
+        </div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-bullet"></div>
+        <div class="tip-content">
+          <h4>Respira antes de reaccionar</h4>
+          <p>Tres respiraciones profundas activan el sistema nervioso parasimpático, reducen el cortisol y te dan el espacio necesario para responder en lugar de reaccionar impulsivamente.</p>
+        </div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-bullet"></div>
+        <div class="tip-content">
+          <h4>Escucha tu cuerpo</h4>
+          <p>Las emociones viven en el cuerpo: el nudo en la garganta, el pecho apretado, el calor en las mejillas. Prestar atención a estas señales físicas te ayuda a identificar cómo te sientes incluso antes de que lo pienses.</p>
+        </div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-bullet"></div>
+        <div class="tip-content">
+          <h4>Busca apoyo cuando lo necesites</h4>
+          <p>Hablar con alguien de confianza o con un profesional de la salud mental no es debilidad: es uno de los actos más valientes e inteligentes que puedes hacer.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">✦ Emociones</div>
+  <p>Una guía sobre el universo emocional humano.<br>
+  Basada en psicología y neurociencia contemporánea.</p>
+  <br>
+  <p style="color:rgba(255,251,240,0.2); font-size:0.78rem;">Creada con ✦ para aprender y crecer</p>
+</footer>
+
+</body>
+</html>
